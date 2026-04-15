@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+      padding: 0;
+      margin: 0;
+  }
+  .body{
+      width: 100%;
+      height: 100vh;
+      text-align: center;
+      background-image: url(./multiplication.jpg);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+  }
+  input{
+      width: 50%;
+     margin-top: 10%;
+      height: 10vh;
+      border: none;
+      border-bottom: solid 2px black;
+  }
+  button{
+      width: 15%;
+      height: 5vh;
+      border: none;
+      background-color: blue;
+      color: white;
+      box-shadow: 4px 4px 6px rgb(95, 92, 92);
+cursor:pointer;
+  }
+  button:hover{
+      width: 15%;
+      height: 5vh;
+      box-shadow: 4px 4px 6px blue;
+      border: none;
+      background-color: white;
+      cursor:pointer;
+      color: blue;
+  }
+</style>
+
+
+
+<body>
+<div class="body">
+<input type="number" placeholder="Rows" id="firstInput"><br><br>
+<input type="number" placeholder="Colume" id="secondInput"><br><br>
+<Button onclick="multiplicationTable()" > Multiply</Button>
+<Button onclick="subtractionTable()" >Subtract</Button>
+<Button onclick="divisionTable()" >Divide</Button>
+<Button onclick="AdditionTable()" >Add</Button>
+<table border="1"  id="display">
+  <td>
+      <tr>
+
+      </tr>
+  </td>
+</table>
+
+<div style="margin-top: 30px; margin-left: 20px;"></div>
+</div>
+
+    <script>
+         function subtractionTable(){
+        var p =firstInput.value
+        var breakTable = ""
+        var o = secondInput.value
+        for(var i =1;i<=p;i++){
+             breakTable += "<tr>"
+            console.log(i + "times table")
+            for(var j=1;j<=o;j++){
+                // console.log(i*j)
+                breakTable +=`<td>${i} - ${j} = ${i-j} </td>`
+            }
+            breakTable += "</tr>"
+            display.innerHTML = breakTable
+        }
+    }
+    </script>
+</body>
+</html>

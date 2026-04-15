@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+<body style="
+    background-image: url(./pexels-photo-7941158.jpeg);
+    background-repeat:no-repeat ;
+    background-position: center;
+    background-size: cover;
+  ">
+    <button onclick="getLocation()"> Get location</button>
+    <script>
+      let apiKey = "0ddc13381a779ea8236c8cb1f95ccff7"
+      let myendpoint = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apikey}`
+      const getLocation = ()=>{
+        navigator.geolocation.getCurrentPosition((location)=>{
+          console.log(location.coords.latitude,location.coords.longitude)
+        })
+      }
+    </script>
+    
+</body>
+</html>

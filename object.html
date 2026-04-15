@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="First Name" id="fn" >
+    <input type="text" placeholder="Last name" id="ln" >
+    <input type="text" placeholder="Email" id="em" >
+    <input type="text" placeholder="Password" id="pass" >
+    <button onclick="signUp()">Sign up</button>
+    <div id="display">
+        <h4></h4>
+    </div>
+    <script>
+        var allUser =[]
+        function signUp(){
+            var userInfo = {
+                firstName : fn.value,
+                lastName : ln.value,
+                email : em.value,
+                password : pass.value,
+            }
+            allUser.push(userInfo)
+             fn.value=""
+             ln.value=""
+             em.value=""
+             pass.value=""
+             displayResult()
+        }
+        // function add(){
+        //     display.innerHTML=""
+        //      fn.value=""
+        //      ln.value=""
+        //      em.value=""
+        //      pass.value=""
+        //      display()
+        // // }
+        function displayResult(){
+            display.innerHTML=""
+             for (let index = 0; index < allUser.length; index++) {
+                 display.innerHTML+=` <p> First name :${allUser[index].firstName}</p>
+                                     <p> Last name :${allUser[index].lastName}</p> 
+                                     <p> Email :${allUser[index].email}</p> 
+                                     <p> Password :${allUser[index].password}</p>`
+                
+             }
+        
+        }
+
+        // var chicken = {
+        //     noOfHead:1,
+        //     name:"Daniel",
+        //     specie:"Broiler",
+        //     noOfLegs:2,
+        //     kukuruku: function(){
+        //         alert("kukuruuuuuukuuuu")
+        //     }
+        // }
+        // console.log(chicken.noOfHead)
+        // console.log(chicken["specie"])
+    </script>
+</body>
+</html>

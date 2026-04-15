@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 0;
+            margin: 0;
+        }
+        .body{
+            width: 100%;
+            height: 100vh;
+            text-align: center;
+            background-image: url(./Gradingsystem\ background.webp);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="body">
+    <button onclick="gradingSystem()" style="margin-top: 5%; width: 150px;height: 40px; border-radius: 5px;"> Grade Botton</button>
+    <div id="display" style="width: auto; height: 50px; color: brown; margin-top: 50px; font-size: 20px;"></div>
+</div>
+
+    <script>
+        function gradingSystem (){
+        var scores = Number(prompt("Enter your score"))
+        if (scores == "") {
+            document.getElementById("display").innerText = "Input Your score"
+        }
+        else if (scores < 0) {
+            document.getElementById("display").innerText = "INVALID"
+        }
+        else if (scores <= 39) {
+            document.getElementById("display").innerText = "F"
+        }
+        else if (scores <= 44) { 
+            document.getElementById("display").innerText = "E"
+        }
+        else if (scores <= 49) {
+            document.getElementById("display").innerText = "D"
+        }
+        else if (scores <= 59) {
+            document.getElementById("display").innerText = "C"
+        }
+        else if (scores <= 69) {  
+            document.getElementById("display").innerText = "B"
+        }
+        else if (scores <= 100) {
+            document.getElementById("display").innerText = "A"
+        }
+        else if (scores > 100) {
+            document.getElementById("display").innerText = "INVALID"
+        }
+        else {
+            document.getElementById("display").innerText = "Invalid value"
+        }
+    }
+    </script>
+</body>
+
+</html>

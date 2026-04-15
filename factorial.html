@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+  <div id="display"></div>
+    <script>
+        // function factorial(n) {
+        //     let answer = 1;
+        //     if (n == 0 || n == 1) {
+        //         return answer;
+        //     }
+        //     else if (n > 1) {
+        //         for (var i = n; i >= 1; i--) {
+        //             answer = answer * i;
+        //         }
+        //         return answer;
+        //     }
+        //     else {
+        //         return "number has to be positive."
+        //     }
+        // }
+        // let n = 4;
+        // answer = factorial(n)
+        // display.innerHTML +="Factorial of " + n + " : " + answer;
+       
+        var factorial =1
+        for(var i =3;i>0;i--) {
+            factorial =i*factorial
+        }
+        display.innerHtml +=factorial
+    </script>
+</body>
+
+</html>

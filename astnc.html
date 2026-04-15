@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body onload="fetchData()">
+    <!-- <button onclick="fetchData()">Fetch from API</button> -->
+    <!-- <button ></button> -->
+    <div id="display"></div>
+    <script>
+    //     let endpoint = "https://jsonplaceholder.typicode.com/users"
+    //  const fetchData =async()=>{
+    //    let response =await fetch(endpoint)
+    //    let convertedResponse = await response.json()
+    //    console.log(convertedResponse)
+    //    convertedResponse.map((eachItem)=>{
+    //     console.log(eachItem.name)
+    //     display.innerHTML += `
+    //     <h1> ${eachItem.name}</h1>`
+    //    })
+    //  }
+
+    let myendpoint = "https://musica-api.up.railway.app/new"
+    const fetchData = ()=>{
+        fetch(myendpoint)
+        .then((response)=> response.json())
+        .then ((convertedResonse)=>{
+            console.log(convertedResonse)
+            convertedResonse.map((eachItem)=>{
+                display.innerHTML +=`
+              <h1>  ${eachItem.title}
+                     ${eachItem.artist}</h1>
+                     <audio src="${eachItem.audio}" controls />
+                     <img src="${eachItem.cover}" /> 
+                `
+                console.log(eachItem.title);
+            })
+        })
+    }
+    </script>
+    
+</body>
+</html>

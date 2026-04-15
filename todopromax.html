@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body onload="displayAllTodo()">
+    <div class="container-fluid">
+        <div class="column">
+            <div class="row-9 mx-auto shadow-sm">
+                <input type="text" placeholder="Todo title" class="form-control my-2" id="title">
+                <input type="text" placeholder="Todo discribition" class="form-control my-2" id="discribition">
+                <input type="time" id="time">
+                <input class="form-control" list="datalistOptions" id="exampleDataList" placeholder="Type to selecte...">
+                <datalist id="datalistOptions">
+                    <option value="Work">
+                    <option value="Chores">
+                    <option value="Ideas">
+                    <option value="Payment">
+                    <option value="Meeting">
+                </datalist>
+                <button class="btn btn-info py-2 w-100" onclick="addToTodo()">Add to Todo</button>
+            </div>
+        </div>
+    </div>
+    <div id="display"></div>
+    <script>
+        var allTodo = []
+        function addToTodo() {
+            var items = {
+                todoTitle: title.value,
+                todoDiscribition: discribition.value,
+                whenTodo: time.value,
+            }
+            allTodo.push(items)
+            title.value = ""
+            discribition.value = ""
+            time.value = ""
+            displayAllTodo()
+        }
+        function displayAllTodo() {
+            display.innerHTML = ""
+            for (let index = 0; index < allTodo.length; index++) {
+                display.innerHTML += `
+               <p>${index + 1}</p>
+               <p>Do them: ${allTodo[index].todoTitle} ,${allTodo[index].todoDiscribition}, ${allTodo[index].whenTodo}</p>`
+            }
+        }
+    </script>
+</body>
+
+</html>

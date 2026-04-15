@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body onload="displayTodo()">
+    <h1>Todo Mini</h1>
+    <input type="text" placeholder="Add your Todo" id="userInput">
+    <button class="btn m-2 btn-success" onclick="addTodo()">Add Todo</button>
+    <button class="btn m-2 btn-success" onclick="deleteAllTodo()">Delete All Todo</button>
+    <button class="btn m-2 btn-success" onclick="deleteATodo()">Delete By Index</button>
+    <button class="btn m-2 btn-success" onclick="deleteToDoByName()">Delete By Name</button>
+    <button class="btn m-2 btn-success" onclick="editTodo()">Edit your to do</button>
+    <hr>
+    <div id="display"></div>
+    <script>
+        var allTodo = []
+        function addTodo() {
+            if (userInput.value == "") {
+                alert("enter your todo")
+            } else {
+                allTodo.push(userInput.value)
+                console.log(allTodo)
+                displayTodo()
+            }
+            userInput.value = ""
+        }
+        function deleteAllTodo() {
+            userResponce = confirm("Are you sure? Do you want to back out? are you very sure")
+            if (userResponce == true) {
+                allTodo.splice(0)
+                console.log(addTodo)
+                displayTodo()
+            } else {
+                console.log("Na God save you")
+                displayTodo()
+            }
+        }
+        function deleteATodo(felix) {
+            allTodo.splice(felix,1)
+            displayTodo()
+        }
+        function deleteToDoByName() {
+            var nameToDelete = prompt("Enter the name you want to delete")
+            var userResponce = allTodo.indexOf(nameToDelete)
+            if (userResponce >= 0) {
+                var deleteIndex = allTodo.indexOf(userResponce)
+                allTodo.splice(userResponce, 1)
+                console.log(allTodo)
+                displayTodo()
+            } else {
+                alert("You don't have this todo in your list")
+                displayTodo()
+            }
+        }
+        function editTodo() {
+            var userIndex = prompt("which index would you like to edit")
+            var userResponce = prompt("wetin you wan use edit am?")
+            allTodo.splice(userIndex, 1, userResponce)
+            console.log(allTodo)
+            displayTodo()
+        }
+        function displayTodo() {
+            display.innerHTML = ""
+            for (var index = 0; index < allTodo.length; index++) {
+                console.log(allTodo[index])
+                display.innerHTML += `
+                <h1>${allTodo[index]}</h1>
+                <button onclick="deleteATodo(${index})">Delete Todo</button>
+                <button>Edit Todo</button>
+                `
+            }
+        }
+    </script>
+</body>
+
+</html>

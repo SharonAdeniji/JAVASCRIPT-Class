@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+     body{
+            padding: 0;
+            margin: 0;
+        }
+        .body{
+            width: 100%;
+            height: 100vh;
+            text-align: center;
+            background-image: url(./FizzBuss\ background.jpg);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+  </style>
+</head>
+<body>
+  <div class="body">
+    <button onclick="fizzBuzz()" style="margin-top: 5%;width: 200px;height: 50px;border-radius: 5px;"> FizzBuzz Botton</button>
+    <div id="display" style="width: 100px; height: 50px;margin-top: 75px;  color: blue; padding-left: 750px;"></div>
+  </div>
+
+  <script>
+    function fizzBuzz() {
+      var numbers = Number(prompt("Enter your number"))
+      if (numbers == "") {
+        document.getElementById("display").innerText = "ERROR"
+      }
+        else if (numbers % 5 == 0 && numbers % 3 == 0) {
+        document.getElementById("display").innerText = "FizzBuzz"
+      }
+      else if (numbers % 3 == 0) {
+        document.getElementById("display").innerText = "Fizz"
+      }
+      else if (numbers % 5 == 0) {
+        document.getElementById("display").innerText = "Buzz"
+      }
+      else if (!modulusThree && !modulusFive) {
+        document.getElementById("display").innerText = "Neither Fizz nor Buzz"
+    }
+    }
+
+    // var numbers = Number(prompt("Enter your number"))
+    // var modulusThree = numbers % 3 == 0
+    // var modulusFive = numbers % 5 == 0
+    // var modulusAll = modulusFive && modulusThree
+    // if (numbers == "") {
+    //   alert("Error")
+    // }
+    // else if (modulusAll) {
+    //   alert("fizzbuzz")
+    // }
+    // else if (modulusThree) {
+    //   alert("Fizz")
+    // }
+    // else if (modulusFive) {
+    //   alert("Buzz")
+    // }
+    // else if (!modulusThree && !modulusFive) {
+    //   alert("Invalid niether fizz nor buss")
+    // }
+
+  </script>
+</body>
+
+</html>
